@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Расписание врачей{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-center">График приема специалистов</h2>
+
+<div class="card shadow">
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Врач</th>
+                    <th>Специализация</th>
+                    <th>Кабинет</th>
+                    <th>Часы приема</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doctor in doctors %}
+                <tr>
+                    <td><strong>{{ doctor.full_name }}</strong></td>
+                    <td><span class="badge bg-info text-dark">{{ doctor.specialization }}</span></td>
+                    <td>№ {{ doctor.cabinet }}</td>
+                    <td>
+                        {% for slot in doctor.schedules.all %}
+                            <div>{{ slot.date|date:"d.m" }}: {{ slot.start_time|time:"H:i" }} — {{ slot.end_time|time:"H:i" }}</div>
+                        {% empty %}
+                            <small class="text-muted">Нет данных</small>
+                        {% endfor %}
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary">Записаться</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
