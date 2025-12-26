@@ -19,7 +19,8 @@ from django.urls import path, include
 from django.shortcuts import redirect
 
 urlpatterns = [
-    path('admin/', admin.site.urls),  # Исправленная строка
+    path('admin/', admin.site.urls),
     path('clinic/', include('clinic.urls')),
+    path('appointments/', include('appointments.urls')),
     path('', lambda r: redirect('clinic/schedule/')),
 ]

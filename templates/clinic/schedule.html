@@ -31,7 +31,9 @@
                         {% endfor %}
                     </td>
                     <td>
-                        <button class="btn btn-sm btn-outline-primary">Записаться</button>
+                        <a href="{% url 'book_appointment' doctor.id %}" class="btn btn-sm btn-primary">
+                            Записаться
+                        </a>
                     </td>
                 </tr>
                 {% endfor %}
